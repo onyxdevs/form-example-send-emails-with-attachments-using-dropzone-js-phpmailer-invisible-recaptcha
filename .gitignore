@@ -1,0 +1,7 @@
+# uploaded files
+/uploads/*
+!/uploads/.htaccess
+
+# misc
+.DS_Store
+/.vscode
