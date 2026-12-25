@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="en-US">
+  <head>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+	<!-- Viewport -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+
+	<title>Onyx Web Development Nuggets - Fully initialized web form (Project Planner) example that sends emails with attachments using Dropzone.js and PHPMailer</title>
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="https://onyxdev.net/files/assets/images/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="https://onyxdev.net/files/assets/images/favicons/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="https://onyxdev.net/files/assets/images/favicons/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="https://onyxdev.net/files/assets/images/favicons/manifest.json">
+    <link rel="mask-icon" href="https://onyxdev.net/files/assets/images/favicons/safari-pinned-tab.svg" color="#34b2a7">
+    <link rel="shortcut icon" href="https://onyxdev.net/files/assets/images/favicons/favicon.ico">
+    <meta name="msapplication-config" content="https://onyxdev.net/files/assets/images/favicons/browserconfig.xml">
+    <meta name="theme-color" content="#34b2a7">
+	
+	<!-- Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700" rel="stylesheet">
+
+	<!-- Icons Library -->
+	<link id="font-awesome-css" href="assets/css/font-awesome.min.css" rel="stylesheet">
+
+	<!-- Main CSS -->
+	<link id="onyx-css" href="assets/css/style.css" rel="stylesheet">
+
+	</head>
+
+	<body>
+
+	<!-- Wrapper -->
+	<div class="wrapper">
+
+		<div class="form-container">
+
+			<form action="#" method="post" id="the-planner-form" enctype="multipart/form-data">
+
+				<div class="fields-group clearfix">
+
+					<div class="fields-group-head mb">
+						<h2 class="title">Start a project</h2>
+						<p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec imperdiet in felis at rutrum. Quisque vel congue massa. Donec ultrices imperdiet arcu non vestibulum.</p>
+					</div>
+
+					<div class="fields-group-controls">
+						<div class="form-field half first">
+							<label for="name">What should we call you?</label>
+							<input type="text" name="planner_name" id="name" class="validate" placeholder="Full Name">
+						</div>
+						<div class="form-field half last">
+							<label for="company">What is your brand's name?</label>
+							<input type="text" name="planner_company" id="company" class="validate" placeholder="Brand Name">
+						</div>
+						<div class="form-field half first">
+							<label for="email">How should we contact you?</label>
+							<input type="email" name="planner_email" id="email" class="validate" placeholder="E-mail">
+						</div>
+						<div class="form-field half last">
+							<label for="phone">What is your phone number?</label>
+							<input type="tel" name="planner_phone" id="phone" class="validate" placeholder="Telephone">
+						</div>
+					</div>
+
+					<div class="fields-group-head">
+						<h2 class="title">How can we help you?</h2>
+						<p class="desc">We are happy to meet you. Which one from the following option could suite your needs?</p>
+					</div>
+
+					<div class="fields-group-controls onyx-checkboxes">
+						<div class="type-selection" data-delay="3">
+							<input type="checkbox" name="planner_project_type_checkbox" id="web" value="Web" checked />
+							<label for="web" class="icon-web">Web</label>
+						</div>
+						<div class="type-selection" data-delay="4">
+							<input type="checkbox" name="planner_project_type_checkbox" id="graphic" value="Graphic Design" />
+							<label for="graphic" class="icon-graphic">Graphic</label>
+						</div>
+						<div class="type-selection" data-delay="5">
+							<input type="checkbox" name="planner_project_type_checkbox" id="mobile" value="Mobile App" />
+							<label for="mobile" class="icon-mobile">Mobile</label>
+						</div>
+						<div class="type-selection" data-delay="6">
+							<input type="checkbox" name="planner_project_type_checkbox" id="social" value="Social Media" />
+							<label for="social" class="icon-social">Social</label>
+						</div>
+						<div class="type-selection" data-delay="7">
+							<input type="checkbox" name="planner_project_type_checkbox" id="other" value="Other" />
+							<label for="other" class="icon-other">Other</label>
+						</div>
+
+						<input type="hidden" name="planner_project_type" value="" />
+					</div>
+
+					<div class="fields-group-head">
+						<h2 class="title">Could you tell us about your project?</h2>
+						<p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec imperdiet in felis at rutrum. Quisque vel congue massa. Donec ultrices imperdiet arcu non vestibulum.</p>
+					</div>
+
+					<div class="fields-group-controls">
+						<div class="form-field">
+							<label for="description">Project Description</label>
+							<textarea name="planner_project_description" id="description" class="validate" placeholder="Needs, content, target vs."></textarea>
+						</div>
+
+						<div class="form-field">
+
+							<label for="pp-file">If you want to send a document or any attachment</span></label>
+							<div id="files-wrap">
+								<div id="planner-files-dropzone">
+									<div class="dropzone-foo">
+										<div class="instructions is-desktop">Drag your files and drop it here. Maximum 10mb.</div>
+										<div class="instructions is-touch hidden">Chose the file that you want to add.</div>
+									</div>
+									<div class="total-uploaded">No file chosen.</div>
+								</div>
+								<input type="hidden" value="" name="form_files_list" />
+								<input type="file" name="form_file" id="pp-file" />
+							</div>
+						</div>
+
+					</div>
+
+					<div class="fields-group-head">
+						<h2 class="title">Finally&hellip;</h2>
+					</div>
+
+					<div class="fields-group-controls">
+						<div class="form-field half first">
+							<label for="timeframe">What is your project approximate date?</label>
+							<input type="text" name="planner_ideal_timeframe" id="timeframe" class="validate" placeholder="What are the dates that you think about?">
+						</div>
+						<div class="form-field half last">
+							<label for="hear">Where did you hear about us?</label>
+							<input type="text" name="planner_referral" id="hear" class="validate" placeholder="Web, social media, friend vs.">
+						</div>
+					</div>
+
+					<div class="fields-group-controls">
+						<div class="form-field">
+							<div class="recaptcha"></div>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="form-spinner-container">
+					<div class="form-spinner"></div>
+				</div>
+
+				<div class="form-thankyou-wrap">
+					<div class="form-thankyou-wrap-inner">
+						<div class="form-thankyou-content">
+							<h2><em>Thank you! 👍</em> Your form arrived to us.</h2>
+							<p>We will contact you in a short time.</p>
+							<a href="/" class="return-btn internal-link">Go back to home page</a>
+						</div>
+					</div>
+				</div><!-- .form-thankyou-wrap -->
+
+				<div class="form-controls">
+					<button aria-label="Send" type="submit">Send</button>
+					<div class="error-msg">Whoops, we think we need more information from you. &uarr;</div>
+				</div>
+			</form>
+
+		</div><!-- /.form-ontainer -->
+	</div><!-- /.wrapper -->
+
+	<script type='text/javascript' src='assets/js/jquery-1.12.0.min.js'></script>
+	<script type='text/javascript' src='assets/js/dropzone.min.js'></script>
+	<script src="https://google.com/recaptcha/api.js?onload=initRecaptcha&render=explicit"></script>
+	<script type='text/javascript' src='assets/js/scripts.js'></script>
+
+	</body>
+</html>
